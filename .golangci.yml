@@ -17,6 +17,12 @@ issues:
         - staticcheck
       text: "SA4003:"
 
+    # storage/nfs_driver.go: best-effort MkdirAll; failures surface on the later file write.
+    - path: storage/nfs_driver\.go
+      linters:
+        - errcheck
+      text: "Error return value of `os.MkdirAll` is not checked"
+
     # storage/minio_driver.go: the default ttlSeconds := 60 is overwritten in both
     # branches. Harmless; left untouched.
     - path: storage/minio_driver\.go
