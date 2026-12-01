@@ -36,6 +36,21 @@ func SetHTTPRequestHeader(r *http.Request) {
 	r.Header.Set("X-Request-Uker-Commercial-Desc", mt.UkerCommercialDesc)
 	r.Header.Set("X-Request-Floor-Commercial", mt.FloorCommercial)
 	r.Header.Set("X-Request-Floor-Commercial-Desc", mt.FloorCommercialDesc)
+	r.Header.Set("X-Request-IP", mt.ReqIP)
+	r.Header.Set("X-Request-Phone", mt.ReqPhone)
+	r.Header.Set("X-Request-Email", mt.ReqEmail)
+	r.Header.Set("X-Request-Nip", mt.ReqNip)
+	r.Header.Set("X-Request-Role", mt.ReqRole)
+	r.Header.Set("X-Request-Uker-Supervised", mt.ReqUkerSupervised)
+	r.Header.Set("X-Request-Kode-Org-Jabatan", mt.ReqKodeOrgJabatan)
+	r.Header.Set("X-Request-Nama-Org-Jabatan", mt.ReqNamaOrgJabatan)
+	r.Header.Set("X-Request-Kode-Cost-Center", mt.ReqKodeCostCenter)
+	r.Header.Set("X-Request-Nama-Cost-Center", mt.ReqNamaCostCenter)
+	r.Header.Set("X-Request-Kode-Org-Unit", mt.ReqKodeOrgUnit)
+	r.Header.Set("X-Request-Nama-Org-Unit", mt.ReqNamaOrgUnit)
+	r.Header.Set("X-Request-Level-Uker", mt.ReqLevelUker)
+	r.Header.Set("X-Build-Version", mt.BuildVersion)
+	r.Header.Set("X-Source", mt.Source)
 }
 
 func WithSkipContextHeaders(ctx context.Context) context.Context {
