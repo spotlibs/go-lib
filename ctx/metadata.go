@@ -47,6 +47,21 @@ type Metadata struct {
 	UkerCommercialDesc  string
 	FloorCommercial     string
 	FloorCommercialDesc string
+	ReqIP               string
+	ReqPhone            string
+	ReqEmail            string
+	ReqNip              string
+	ReqRole             string
+	ReqUkerSupervised   string
+	ReqKodeOrgJabatan   string
+	ReqNamaOrgJabatan   string
+	ReqKodeCostCenter   string
+	ReqNamaCostCenter   string
+	ReqKodeOrgUnit      string
+	ReqNamaOrgUnit      string
+	ReqLevelUker        string
+	BuildVersion        string
+	Source              string
 }
 
 // Get retrieve Metadata from given context with key from this pkg.
@@ -88,6 +103,21 @@ func SetFromRequestHeader(c http.Context) {
 		FloorCommercial:     c.Request().Header("X-Request-Floor-Commercial"),
 		FloorCommercialDesc: c.Request().Header("X-Request-Floor-Commercial-Desc"),
 		FidRole:             c.Request().Header("X-Request-Fid-Role"),
+		ReqIP:               c.Request().Header("X-Request-IP"),
+		ReqPhone:            c.Request().Header("X-Request-Phone"),
+		ReqEmail:            c.Request().Header("X-Request-Email"),
+		ReqNip:              c.Request().Header("X-Request-Nip"),
+		ReqRole:             c.Request().Header("X-Request-Role"),
+		ReqUkerSupervised:   c.Request().Header("X-Request-Uker-Supervised"),
+		ReqKodeOrgJabatan:   c.Request().Header("X-Request-Kode-Org-Jabatan"),
+		ReqNamaOrgJabatan:   c.Request().Header("X-Request-Nama-Org-Jabatan"),
+		ReqKodeCostCenter:   c.Request().Header("X-Request-Kode-Cost-Center"),
+		ReqNamaCostCenter:   c.Request().Header("X-Request-Nama-Cost-Center"),
+		ReqKodeOrgUnit:      c.Request().Header("X-Request-Kode-Org-Unit"),
+		ReqNamaOrgUnit:      c.Request().Header("X-Request-Nama-Org-Unit"),
+		ReqLevelUker:        c.Request().Header("X-Request-Level-Uker"),
+		BuildVersion:        c.Request().Header("X-Build-Version"),
+		Source:              c.Request().Header("X-Source"),
 	}
 	c.WithValue(contextKey, mt)
 }
